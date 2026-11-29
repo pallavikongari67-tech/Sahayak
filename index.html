@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahayak – Voice-first shop records</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand"><div class="logo">🎙️</div>Sahayak</div><div class="pill">Voice-first shop records</div></nav>
+<h1>Say your sale. We’ll write it down.</h1>
+<p class="lead">Speak in English, Telugu or Hindi. Check the details, then save. No typing, no notebooks.</p>
+
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>Record a transaction</h2>
+      <p class="hint">Pick your language, tap the microphone and speak.</p>
+      <select id="lang" aria-label="Language">
+        <option value="en-IN">English (India)</option>
+        <option value="te-IN">తెలుగు (Telugu)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+      </select>
+      <button class="mic" id="mic" type="button"><span class="dot">🎤</span><span id="miclabel">Start speaking</span></button>
+      <div class="heard hide" id="heard"></div>
+      <input type="text" id="typed" placeholder="Or type: Today I sold 2 kilos of tomatoes for 80 rupees" aria-label="Type a transaction">
+      <button class="btn primary block" id="review" type="button">Review transaction</button>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+    <div class="card hide" id="confirmCard" style="margin-top:20px">
+      <h2>Check and save</h2>
+      <p class="hint">Make sure the amount is right before saving.</p>
+      <div id="confirmBox"></div>
+      <div class="row"><button class="btn primary" id="save" type="button">Save transaction</button><button class="btn" id="discard" type="button">Discard</button></div>
+    </div>
+  </div>
+  <div>
+    <div class="balance"><div class="l">Today’s balance</div><div class="v" id="bal">₹0.00</div><div class="n">Sales minus expenses. Not a full accounting or tax figure.</div></div>
+    <div class="row">
+      <div class="stat s"><div class="l">Sales</div><div class="v" id="sales">₹0.00</div></div>
+      <div class="stat e"><div class="l">Expenses</div><div class="v" id="exps">₹0.00</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h2>Recent transactions</h2>
+  <p class="hint">Your latest entries, newest first.</p>
+  <div id="list"></div>
+</div>
+
+<div class="steps">
+  <div class="step"><b>1. Speak</b><p>Say what you sold or spent, in your own language.</p></div>
+  <div class="step"><b>2. Check</b><p>Sahayak shows the amount and item so you can confirm.</p></div>
+  <div class="step"><b>3. Save</b><p>Your totals update straight away and stay on this device.</p></div>
+</div>
+<footer>Entries are saved in this browser only. Speech recognition depends on your browser and device; Chrome works best.</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
